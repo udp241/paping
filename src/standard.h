@@ -10,7 +10,6 @@
 #define	AUTHOR	"@rhino241"
 #define YEAR	((((__DATE__ [7] - '0') * 10 + (__DATE__ [8] - '0')) * 10 + (__DATE__ [9] - '0')) * 10 + (__DATE__ [10] - '0'))
 
-// Error codes
 #define	SUCCESS						0
 #define	ERROR_POUTOFMEMORY			100
 #define	ERROR_SOCKET_CANNOTRESOLVE	101
@@ -25,12 +24,12 @@
 #include <signal.h>
 #include <stdio.h>
 
-#ifdef WIN32	// Windows specific
+#ifdef WIN32
 	#include <Windows.h>
 	#include <WinSock2.h>
 	#include <time.h>
 	#include "gettimeofday.h"
-#else			// Linux specific
+#else
 
 	#include <sys/socket.h>
 	#include <arpa/inet.h>
@@ -48,7 +47,6 @@
 	#define snprintf _snprintf
 #endif
 
-// Types
 typedef	const		wchar_t*	pcw_t;
 typedef	const		char*		pcc_t;
 typedef				wchar_t*	pwc_t;

@@ -90,7 +90,6 @@ void print_c::FormattedPrint(int color, pcc_t data)
 void print_c::SetColor(int color)
 {
 #ifdef _WIN32
-	/* Enable VT processing once so ANSI escapes work in the Windows console. */
 	if (print_c::initialColors_ == 0)
 	{
 		HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);

@@ -6,14 +6,14 @@ int socket_c::Resolve(pcc_t hostname, host_c &host)
 {
 	hostent*	remoteHost	= NULL;
 
-	#ifdef WIN32	// Init Winsock in Windows
+	#ifdef WIN32
 		WSADATA	wsaData;
 		if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) return ERROR_SOCKET_GENERALFAILURE;
 	#endif
 
 	remoteHost = gethostbyname(hostname);
 
-	#ifdef WIN32	// Cleanup Winsock in Windows
+	#ifdef WIN32
 		WSACleanup();
 	#endif
 
@@ -69,7 +69,7 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 	int		clientSocket;
 
 
-	#ifdef WIN32	// Init Winsock in Windows
+	#ifdef WIN32
 		WSADATA	wsaData;
 		if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) return ERROR_SOCKET_GENERALFAILURE;
 	#endif
@@ -86,7 +86,6 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 
 	timeval	tv;
 	
-	// No blocking for Windows/Linux
 	#ifdef WIN32
 		ULONG	mode = 1;
 		ioctlsocket(clientSocket, FIONBIO, &mode);
@@ -119,7 +118,7 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 	{
 		close(clientSocket);
 
-		#ifdef WIN32	// Cleanup Winsock in Windows
+		#ifdef WIN32
 			WSACleanup();
 		#endif
 
@@ -132,7 +131,7 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 	{
 		close(clientSocket);
 
-		#ifdef WIN32	// Cleanup Winsock in Windows
+		#ifdef WIN32
 			WSACleanup();
 		#endif
 
@@ -141,7 +140,7 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 
 	close(clientSocket);
 
-	#ifdef WIN32	// Cleanup Winsock in Windows
+	#ifdef WIN32
 		WSACleanup();
 	#endif
 

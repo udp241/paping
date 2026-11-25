@@ -13,8 +13,8 @@
 	#ifndef _TIMEZONE_DEFINED
 	struct timezone
 	{
-	  int  tz_minuteswest; /* minutes W of Greenwich */
-	  int  tz_dsttime;     /* type of dst correction */
+	  int  tz_minuteswest;
+	  int  tz_dsttime;
 	};
 	#endif
 
@@ -32,9 +32,8 @@
 		tmpres <<= 32;
 		tmpres |= ft.dwLowDateTime;
 
-		/*converting file time to unix epoch*/
 		tmpres -= DELTA_EPOCH_IN_MICROSECS;
-		tmpres /= 10;  /*convert into microseconds*/
+		tmpres /= 10;
 		tv->tv_sec = (long)(tmpres / 1000000UL);
 		tv->tv_usec = (long)(tmpres % 1000000UL);
 	  }
