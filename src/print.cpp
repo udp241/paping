@@ -66,7 +66,7 @@ void print_c::FormattedPrint(int color, pcc_t data)
 
 		if (color != 0) print_c::SetColor(color);
 
-		for (int j = slices[i].End + 1; j < slices[i+1].Begin; j++)
+		for (int j = slices[i].End + 1; i + 1 < count && j < slices[i+1].Begin; j++)
 		{
 			if (j < length)
 				slice[pos++] = data[j];
