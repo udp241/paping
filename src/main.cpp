@@ -3,6 +3,36 @@
 using namespace std;
 
 
+static void normalize_host(pcc_t in, pc_t out, int outsz)
+{
+	pcc_t p = in;
+	pcc_t sep;
+	pc_t at;
+	pc_t colon;
+	int n = 0;
+
+	while (*p == ' ' || *p == '\t') p++;
+	sep = strstr(p, "://");
+	if (sep) p = sep + 3;
+
+	if (*p == '[') {
+		p++;
+		while (*p && *p != ']' && n + 1 < outsz) out[n++] = *p++;
+	} else {
+		while (*p && *p != '/' && *p != '?' && *p != '#' && n + 1 < outsz) out[n++] = *p++;
+	}
+	out[n] = 0;
+
+	at = strrchr(out, '@');
+	if (at) memmove(out, at + 1, strlen(at + 1) + 1);
+
+	colon = strchr(out, ':');
+	if (colon && !strchr(colon + 1, ':')) *colon = 0;
+
+	n = (int)strlen(out);
+	while (n > 1 && out[n - 1] == '.') out[--n] = 0;
+}
+
 void printError(int error);
 int printConnectInfo(host_c host);
 int printSuccessfulConnection(host_c host, double time);
@@ -47,7 +77,12 @@ int main(int argc, pc_t argv[])
 
 	useColor = arguments.UseColor;
 
-	result = socket_c::Resolve(arguments.Destination, host);
+	static char destination[256];
+	normalize_host(arguments.Destination, destination, sizeof(destination));
+	if (!destination[0])
+		result = ERROR_SOCKET_CANNOTRESOLVE;
+	else
+		result = socket_c::Resolve(destination, host);
 
 	if (result == SUCCESS)
 	{

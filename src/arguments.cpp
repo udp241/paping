@@ -56,6 +56,11 @@ int	arguments_c::Process(int argc, pc_t argv[], arguments_c &arguments)
 	{
 		anyMatch	= false;
 
+		if (!strcmp(argv[i], "-?") || !strcmp(argv[i], "-h") || !strcmp(argv[i], "--help"))
+		{
+			arguments_c::PrintUsage();
+			exit(0);
+		}
 		if (result = arguments_c::match(i, argc, argv, "-p", "--port", true, arguments.Port, anyMatch) != SUCCESS) return result;
 		if (result = arguments_c::match(i, argc, argv, "-c", "--count", true, arguments.Count, anyMatch) != SUCCESS) return result;
 		if (result = arguments_c::match(i, argc, argv, "-t", "--timeout", true, arguments.Timeout, anyMatch) != SUCCESS) return result;
@@ -94,7 +99,7 @@ int	arguments_c::Process(int argc, pc_t argv[], arguments_c &arguments)
 		arguments.Continous = false;
 	}
 
-	if (arguments.Port <= 0) return ERROR_INVALIDARGUMENTS;
+	if (arguments.Port <= 0 || arguments.Port > 65535) return ERROR_INVALIDARGUMENTS;
 	if (arguments.Timeout <= 0) return ERROR_INVALIDARGUMENTS;
 	if (!gotDestination) return ERROR_INVALIDARGUMENTS;
 
@@ -118,7 +123,11 @@ int	arguments_c::match(int pos, int total, pc_t argv[], pcc_t shortName, pcc_t l
 			if (expectedValue)
 			{
 				if (pos+1 == total) return ERROR_INVALIDARGUMENTS;
-				value	= atoi(argv[pos+1]);
+				char	*end = NULL;
+				long	parsed	= strtol(argv[pos+1], &end, 10);
+
+				if (end == argv[pos+1] || *end != 0 || parsed > 2147483647L) return ERROR_INVALIDARGUMENTS;
+				value	= (int)parsed;
 			}
 			else
 			{
