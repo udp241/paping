@@ -104,17 +104,18 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 
 	connect(clientSocket, (sockaddr*)&clientAddress, sizeof(clientAddress));
 
-	fd_set	read, write;
+	fd_set	write;
 
-	FD_ZERO(&read);
 	FD_ZERO(&write);
-
-	FD_SET(clientSocket, &read);
 	FD_SET(clientSocket, &write);
-	
-	result = select(clientSocket + 1, &read, &write, NULL, &tv);
-	
-	if (result != 1)
+
+	result = select(clientSocket + 1, NULL, &write, NULL, &tv);
+
+	// linux marks refused sockets writable too, only connected ones have a peer
+	sockaddr_in	peer;
+	socklen_t	length	= sizeof(peer);
+
+	if (result != 1 || getpeername(clientSocket, (sockaddr*)&peer, &length) != 0)
 	{
 		close(clientSocket);
 
@@ -126,17 +127,6 @@ int socket_c::Connect(host_c host, int timeout, double &time)
 	}
 
 	time		= timer.Stop();
-
-	if (!FD_ISSET(clientSocket, &read) && !FD_ISSET(clientSocket, &write))
-	{
-		close(clientSocket);
-
-		#ifdef WIN32
-			WSACleanup();
-		#endif
-
-		return ERROR_SOCKET_TIMEOUT;
-	}
 
 	close(clientSocket);
 

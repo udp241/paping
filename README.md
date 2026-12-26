@@ -23,6 +23,8 @@ paping -p 3389 -t 500 --nocolor 10.0.0.20
 
 ## Build
 
+`make` on Linux, `mingw32-make` on Windows. Or by hand:
+
 MinGW:
 ```
 g++ src/*.cpp src/gettimeofday.c -o paping.exe -O2 -s -static -lws2_32

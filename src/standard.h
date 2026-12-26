@@ -27,6 +27,7 @@
 #ifdef WIN32
 	#include <Windows.h>
 	#include <WinSock2.h>
+	#include <WS2tcpip.h>
 	#include <time.h>
 	#include "gettimeofday.h"
 #else
