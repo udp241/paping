@@ -30,6 +30,7 @@ static void normalize_host(pcc_t in, pc_t out, int outsz)
 	if (colon && !strchr(colon + 1, ':')) *colon = 0;
 
 	n = (int)strlen(out);
+	while (n > 0 && (out[n - 1] == ' ' || out[n - 1] == '\t')) out[--n] = 0;
 	while (n > 1 && out[n - 1] == '.') out[--n] = 0;
 }
 

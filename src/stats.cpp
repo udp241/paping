@@ -5,13 +5,15 @@ using namespace std;
 
 double stats_c::Average()
 {
-	return (this->Total / this->Attempts);
+	if (this->Connects <= 0)
+		return 0.0;
+	return (this->Total / this->Connects);
 }
 
 
 void stats_c::UpdateMaxMin(double value)
 {
-	if (this->Attempts == 1)
+	if (this->Connects == 1)
 	{
 		this->Minimum	= value;
 		this->Maximum	= value;
