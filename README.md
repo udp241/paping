@@ -1,6 +1,6 @@
 # paping
 
-TCP ping. Connects to a host on a given port over and over and prints how long each connect took, then shows min/max/average stats when it stops. Based on paping 1.5.5.
+TCP ping for Windows and Linux. Connects to a host on a given port over and over and prints how long each connect took, then shows min/max/average stats when it stops. Based on paping 1.5.5.
 
 ## Usage
 
