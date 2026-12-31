@@ -6,7 +6,7 @@
 	#pragma comment(lib, "ws2_32.lib")
 #endif
 
-#define	VERSION	"1.5.5"
+#define	VERSION	"1.1"
 #define	AUTHOR	"@rhino241"
 #define YEAR	((((__DATE__ [7] - '0') * 10 + (__DATE__ [8] - '0')) * 10 + (__DATE__ [9] - '0')) * 10 + (__DATE__ [10] - '0'))
 
@@ -25,9 +25,9 @@
 #include <stdio.h>
 
 #ifdef WIN32
-	#include <Windows.h>
-	#include <WinSock2.h>
-	#include <WS2tcpip.h>
+	#include <winsock2.h>
+	#include <windows.h>
+	#include <ws2tcpip.h>
 	#include <time.h>
 	#include "gettimeofday.h"
 #else

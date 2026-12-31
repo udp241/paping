@@ -61,9 +61,9 @@ int	arguments_c::Process(int argc, pc_t argv[], arguments_c &arguments)
 			arguments_c::PrintUsage();
 			exit(0);
 		}
-		if (result = arguments_c::match(i, argc, argv, "-p", "--port", true, arguments.Port, anyMatch) != SUCCESS) return result;
-		if (result = arguments_c::match(i, argc, argv, "-c", "--count", true, arguments.Count, anyMatch) != SUCCESS) return result;
-		if (result = arguments_c::match(i, argc, argv, "-t", "--timeout", true, arguments.Timeout, anyMatch) != SUCCESS) return result;
+		if ((result = arguments_c::match(i, argc, argv, "-p", "--port", true, arguments.Port, anyMatch)) != SUCCESS) return result;
+		if ((result = arguments_c::match(i, argc, argv, "-c", "--count", true, arguments.Count, anyMatch)) != SUCCESS) return result;
+		if ((result = arguments_c::match(i, argc, argv, "-t", "--timeout", true, arguments.Timeout, anyMatch)) != SUCCESS) return result;
 
 		if (anyMatch)
 		{
@@ -71,7 +71,7 @@ int	arguments_c::Process(int argc, pc_t argv[], arguments_c &arguments)
 			continue;
 		}
 
-		if (result = arguments_c::match(i, argc, argv, NULL, "--nocolor", false, value, anyMatch) != SUCCESS) return result;
+		if ((result = arguments_c::match(i, argc, argv, NULL, "--nocolor", false, value, anyMatch)) != SUCCESS) return result;
 		if (value == 1) arguments.UseColor = false;
 
 

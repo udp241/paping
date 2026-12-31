@@ -34,3 +34,6 @@ Linux / macOS:
 ```
 g++ src/*.cpp -o paping -O2
 ```
+
+Discord: https://discord.gg/icmp
+Telegram: https://t.me/ncahq
